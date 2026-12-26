@@ -62,10 +62,6 @@ The app currently targets Windows x64. macOS and Linux installers are not provid
 - Electron single-instance window protection
 - Packaged Windows desktop installer
 
-## Screenshots
-
-Screenshots are not currently included in this repository. After running the application, screenshots can be placed in a `screenshots/` directory and linked here.
-
 ## Tech Stack
 
 ### Desktop and frontend
