@@ -1,0 +1,50 @@
+{
+  "name": "personal-finance-tracker",
+  "version": "1.1.0",
+  "productName": "Personal Finance Tracker",
+  "description": "Jayesh's Personal Finance Tracker App",
+  "author": "Jayesh Chaudhari",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "postinstall": "cd client && npm install",
+    "build": "cd client && npm run build",
+    "start": "npm run build && npm run build-backend && npx electron .",
+    "dist": "npm run build && npm run build-backend && electron-builder",
+    "build-backend": "cpx \"server/**/*\" server-dist && node -e \"const fs=require('fs'); for (const name of ['data','uploads','.env','pft-app-practice.db','pft-app-practice.db-journal','pft-test.db','pft-test.db-journal','sqlite-test.js','test-mongo.js']) fs.rmSync('server-dist/'+name,{recursive:true,force:true})\"",
+    "electron": "npx electron ."
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.27.0",
+    "@babel/preset-env": "^7.26.9",
+    "concurrently": "^9.1.2",
+    "cpx": "^1.5.0",
+    "electron": "^29.4.6",
+    "electron-builder": "^26.0.12",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "icon": "client/budget_25363.ico",
+    "files": [
+      "client/dist/**/*",
+      "electron/preload.js",
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "server-dist",
+        "to": "server-dist",
+        "filter": [
+          "**/*",
+          "!node_modules/**"
+        ]
+      },
+      {
+        "from": "server-dist/node_modules",
+        "to": "server-dist/node_modules"
+      }
+    ]
+  }
+}

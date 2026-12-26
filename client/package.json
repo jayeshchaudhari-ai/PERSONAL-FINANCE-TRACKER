@@ -1,0 +1,48 @@
+{
+  "name": "pft-electron-app",
+  "productName": "JVM's Personal Finance Tracker",
+  "version": "1.0.0",
+  "icon": "/client/budget_25363.ico",
+  "description": "Personal Finance Tracker App",
+  "author": "Jayesh Chaudhari",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "dev": "electronmon App.jsx",
+    "build": "vite build",
+    "start": "npm run build && npx electron .",
+    "dist": "npm run build && electron-builder",
+    "build-backend": "cpx \"server/**/*\" server-dist"
+  },
+  "dependencies": {
+    "@emotion/babel-plugin": "^11.13.5",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^6.2.0",
+    "@mui/material": "^6.4.11",
+    "@reduxjs/toolkit": "^2.5.0",
+    "axios": "^1.7.9",
+    "electronmon": "^2.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-redux": "^9.2.0",
+    "react-router-dom": "^7.0.2",
+    "recharts": "^2.15.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^36.2.1",
+    "electron-builder": "^26.0.12",
+    "electron-is-dev": "^3.0.1",
+    "eslint": "^9.15.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "globals": "^15.12.0",
+    "vite": "^6.3.5",
+    "wait-on": "^8.0.3"
+  }
+}
